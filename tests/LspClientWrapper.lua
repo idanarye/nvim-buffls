@@ -4,7 +4,7 @@ function LspClientWrapper:new(bufnr)
     if bufnr == 0 then
         bufnr = vim.api.nvim_get_current_buf()
     end
-    local client = unpack(vim.lsp.get_active_clients{ name = 'null-ls', bufnr = bufnr })
+    local client = unpack(vim.lsp.get_clients{ name = 'null-ls', bufnr = bufnr })
     if client == nil then
         return nil
     end
