@@ -66,13 +66,13 @@ function BufflsTsLs.with(self, dlg)
 end
 
 ---@param title string the text to display to the use when choosing actions
----@param action function the action itself
+---@param action async fun() the action itself
 function BufflsTsLs:add_action(title, action)
     self.actions:add_direct_generator(function(params)
         return {{
             title = title,
             action = function()
-                require'buffls.util'.defer_to_coroutine(action, params)
+                require'buffls.util'.defer_to_async_task(action, params)
             end,
         }}
     end)

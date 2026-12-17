@@ -24,8 +24,8 @@ function M.normalize_range(params)
     end
 end
 
-function M.defer_to_coroutine(dlg, ...)
-    local co = coroutine.create(function(...)
+function M.defer_to_async_task(dlg, ...)
+    return vim.async.run(function(...)
         xpcall(dlg, function(err)
             if type(err) ~= 'string' then
                 err = vim.inspect(err)
@@ -36,9 +36,7 @@ function M.defer_to_coroutine(dlg, ...)
                 title = 'ERROR in a coroutine'
             })
         end, ...)
-    end)
-    coroutine.resume(co, ...)
-    return co
+    end, ...)
 end
 
 return M
